@@ -1,0 +1,25 @@
+
+import os
+
+score_file = "high_score.txt"
+
+if not os.path.exists(score_file):
+    with open(score_file, "w") as file:
+        file.write("0")
+
+with open(score_file, "r") as file:
+    max_score = int(file.read())
+
+score = int(input("Оноогоо оруулна уу: "))
+
+if score > max_score:
+    max_score = score
+
+    with open(score_file, "w") as file:
+        file.write(str(max_score))
+
+    print("Шинэ дээд оноо")
+else:
+    print("Өмнөх дээд оноо хэвээрээ байна.")
+
+print("Max оноо:", max_score)
